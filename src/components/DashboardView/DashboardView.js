@@ -1,8 +1,7 @@
 import React, { Component } from 'react';
 import './DashboardView.css';
 import { connect } from 'react-redux';
-import { Page, List, ListItem, ListHeader } from 'react-onsenui';
-import SideMenu from '../SideMenu';
+import { Page } from 'react-onsenui';
 import { Redirect } from 'react-router';
 
 class DashboardView extends Component {
@@ -30,8 +29,13 @@ class DashboardView extends Component {
           nannyArray.push(
             <div className="DashboardView_nannies-card">
               <div className="DashboardView_nannies-wrapper">
-                <img key={nanny.name} src={nanny.photo} className='DashboardView_nannies'
-                  onClick={() => this.handleOnClickNanny(nanny)} />
+                <img
+                  key={nanny.name}
+                  src={nanny.photo}
+                  className='DashboardView_nannies'
+                  alt={`${nanny.name}'s profile`}
+                  onClick={() => this.handleOnClickNanny(nanny)}
+                />
               </div>
               <h3>{nanny.name}</h3>
             </div>

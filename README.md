@@ -23,17 +23,31 @@ cd Nanny-Express-client
 npm install
 ```
 
-3. Facebook developers
-```
-create a new app in facebook developers (https://developers.facebook.com/)
-in src/components/config/facebook.config.js replace the appId for your app id
-```
+3. Configure environment (optional)
+
+- **Local**: copy `.env.example` to `.env` and fill in values.
+- **Cloudflare Pages**: set the same variables in **Project Settings → Environment variables**.
+
+Supported vars:
+
+- **`REACT_APP_SERVER_URL`**: backend API root URL (leave empty for demo mode).
+- **`REACT_APP_FACEBOOK_APP_ID`**: Facebook App ID (leave empty to use “demo mode” login).
 
 4. Start development server
 ```
 npm start
 
 ```
+
+## Deployment (Cloudflare Pages)
+
+- **Build command**: `npm run build`
+- **Build output directory**: `build`
+- **Environment variables** (optional):
+  - `REACT_APP_SERVER_URL`
+  - `REACT_APP_FACEBOOK_APP_ID`
+
+This is a static client app (no server/database is required for the demo deployment). If you do have a backend, host it separately (e.g. Render) and point `REACT_APP_SERVER_URL` at it.
 ## Built with
 
 * [React](https://facebook.github.io/react-native) - Front end library for building user interfaces

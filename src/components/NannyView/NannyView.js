@@ -41,9 +41,13 @@ class NannyView extends Component {
     return (
       <Page renderToolbar={this.renderToolbar}>
         <div className='NannyView'>
-          <img className="nannyPhoto" src={this.props.location.state.nanny.photo}></img>
+          <img
+            className="nannyPhoto"
+            src={this.props.location.state.nanny.photo}
+            alt={`${this.props.location.state.nanny.name}'s profile`}
+          />
           <h2>{this.props.location.state.nanny.name}, {this.props.location.state.nanny.age}</h2>
-          <p class="nannyDescription">{this.props.location.state.nanny.description}</p>
+          <p className="nannyDescription">{this.props.location.state.nanny.description}</p>
           {this.renderNannyProperties()}
         </div>
       </Page>

@@ -70,7 +70,9 @@ class SideMenu extends Component {
             <Page>
               {this.props.user.photo &&
                 <img style={{  borderRadius: '15px', margin: '15px 0 0 45px'}}
-                  src={this.props.user.photo}></img>}
+                  src={this.props.user.photo}
+                  alt={`${this.props.user.name || 'User'} profile`}
+                />}
               {this.props.user.name && <h3>{this.props.user.name}</h3>}
               <Button style={{margin: '6px'}} onClick={this.handleClickYourNannies}
               ><i className="zmdi zmdi-edit"></i> Your nannies</Button>
@@ -79,7 +81,11 @@ class SideMenu extends Component {
                 dataSource={this.props.user.friends}
                 renderRow={(friend) => (
                   <ListItem key={friend.FBID} onClick={() => this.filterNanny(friend)} tappable>
-                    <img src={friend.photo} className='list-item__thumbnail'></img>
+                    <img
+                      src={friend.photo}
+                      className='list-item__thumbnail'
+                      alt={`${friend.name}'s profile`}
+                    />
                     <p style={{margin: '10px 10px'}}>{friend.name}</p>
                   </ListItem>
                 )}/>

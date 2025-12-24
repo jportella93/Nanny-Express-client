@@ -42,7 +42,11 @@ class NannyEditView extends Component {
       return this.props.user.nannies.map((nanny, index) => {
         return <ListItem key={nanny.photo} onClick={() => {this.handleOnClick(nanny)}}>
           <div className='left'>
-            <img src={nanny.photo} className='list-item__thumbnail' />
+            <img
+              src={nanny.photo}
+              className='list-item__thumbnail'
+              alt={`${nanny.name}'s profile`}
+            />
           </div>
           <div className='center'>
             {nanny.name}
