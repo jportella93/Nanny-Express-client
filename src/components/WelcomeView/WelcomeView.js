@@ -5,10 +5,14 @@ import { connect } from 'react-redux';
 import { Redirect } from 'react-router';
 import FBConfig from '../../config/facebook.config';
 import { API } from '../../store/middlewares/apiService'
-import { Page, Card } from 'react-onsenui';
+import { Page } from 'react-onsenui';
 class WelcomeView extends Component {
 
   componentDidMount () {
+    // If no Facebook app id is configured (typical for demo deployments),
+    // don't attempt to load/initialize the Facebook SDK.
+    if (!FBConfig || !FBConfig.appId) return;
+
     window.fbAsyncInit = function() {
       window.FB.init(FBConfig);
       window.FB.AppEvents.logPageView();
@@ -37,6 +41,17 @@ class WelcomeView extends Component {
 
       return <Redirect to='/dashboard' />
     } else {
+      // Demo fallback if Facebook isn't configured.
+      if (!FBConfig || !FBConfig.appId) {
+        return (
+          <button
+            className='facebookLoginButton'
+            onClick={() => this.onFacebookLogin(true, { user: { name: 'Demo User', id: 'demo-user' } })}
+          >
+            Continue in demo mode
+          </button>
+        );
+      }
       return <FacebookLoginButton onLogin={this.onFacebookLogin} />
     }
   }
